@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-period="morning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#faf7f0" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="أذكار المسلم" />
+  <meta name="description" content="أذكار الصباح والمساء بتصميم هادئ مع العدّ والتخطي والعمل بدون إنترنت." />
+  <title>أذكار الصباح والمساء</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <path
+              d="M16 2L19.8 10.2L28 12.2L21.8 18.1L23.4 26.5L16 22.3L8.6 26.5L10.2 18.1L4 12.2L12.2 10.2L16 2Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <circle cx="16" cy="16" r="3" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>أذكار المسلم</h1>
+          <p class="subtitle">طمأنينة الصباح والمساء</p>
+        </div>
+      </div>
+
+      <!-- Morning / Evening Switcher -->
+      <nav class="period-switcher" role="tablist" aria-label="اختر وقت الأذكار">
+        <button
+          type="button"
+          role="tab"
+          id="tab-morning"
+          class="period-btn is-active"
+          data-period-btn="morning"
+          aria-selected="true"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span>أذكار الصباح</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-evening"
+          class="period-btn"
+          data-period-btn="evening"
+          aria-selected="false"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span>أذكار المساء</span>
+        </button>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="toolbar">
+        <div class="font-controls" role="group" aria-label="حجم الخط">
+          <button type="button" id="btn-font-dec" class="icon-btn" title="تصغير الخط" aria-label="تصغير الخط">أ-</button>
+          <button type="button" id="btn-font-inc" class="icon-btn" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
+        </div>
+
+        <button
+          type="button"
+          id="btn-sound"
+          class="icon-btn"
+          title="تفعيل أو كتم صوت العد"
+          aria-label="صوت العد"
+          aria-pressed="false"
+        >
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btn-open-list"
+          class="text-icon-btn"
+          title="عرض قائمة الأذكار"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <circle cx="3.5" cy="6" r="1"></circle>
+            <circle cx="3.5" cy="12" r="1"></circle>
+            <circle cx="3.5" cy="18" r="1"></circle>
+          </svg>
+          <span>القائمة</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-reset"
+          class="icon-btn"
+          title="إعادة البدء من الصفر"
+          aria-label="إعادة البدء"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Session Progress Bar -->
+    <section class="progress-section" aria-label="تقدم الأذكار">
+      <div class="progress-meta">
+        <span id="progress-label" class="progress-label">أتممت ٠ من ٢٣ ذكراً</span>
+        <div class="progress-badges">
+          <span id="skipped-pill" class="skipped-pill" hidden>متخطّى: ٠</span>
+          <span id="progress-percent" class="progress-percent">٠٪</span>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="session-progressbar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Main Reader Area -->
+    <main class="main-stage" id="main-stage">
+      <!-- Active Dhikr View -->
+      <section id="dhikr-view" class="dhikr-view" aria-live="polite">
+        <article
+          id="dhikr-card"
+          class="dhikr-card"
+          role="region"
+          aria-label="بطاقة الذكر الحالي - اضغط للعد"
+        >
+          <div class="card-header">
+            <div class="card-index-wrap">
+              <span id="dhikr-index" class="dhikr-index">الذكر ١ من ٢٣</span>
+              <span id="dhikr-status-badge" class="status-badge" hidden></span>
+            </div>
+            <h2 id="dhikr-title" class="dhikr-title">آية الكرسي</h2>
+          </div>
+
+          <div class="card-body" id="dhikr-click-zone" title="اضغط في أي مكان على البطاقة للعد">
+            <p id="dhikr-prefix" class="dhikr-prefix" hidden></p>
+            <p id="dhikr-text" class="dhikr-text"></p>
+          </div>
+
+          <div class="card-footer">
+            <div class="virtue-box" id="virtue-box">
+              <span class="virtue-label">الفضل:</span>
+              <span id="dhikr-virtue" class="virtue-text"></span>
+            </div>
+            <span id="dhikr-source" class="dhikr-source"></span>
+          </div>
+        </article>
+
+        <!-- Counter & Navigation Controls -->
+        <div class="controls-dock">
+          <!-- Previous Button -->
+          <button type="button" id="btn-prev" class="nav-action-btn" title="الذكر السابق (السهم الأيمن)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <div class="nav-action-copy">
+              <span class="nav-action-title">السابق</span>
+              <span class="nav-action-hint">سهم يمين</span>
+            </div>
+          </button>
+
+          <!-- Main Circular Counter Button -->
+          <div class="counter-center">
+            <button
+              type="button"
+              id="btn-count"
+              class="counter-ring-btn"
+              aria-label="عدّ الذكر"
+            >
+              <svg class="counter-svg" viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="ring-track" cx="70" cy="70" r="61"></circle>
+                <circle class="ring-progress" id="ring-progress" cx="70" cy="70" r="61"></circle>
+              </svg>
+              <div class="counter-inner">
+                <span class="counter-remaining" id="counter-remaining">١</span>
+                <span class="counter-caption" id="counter-caption">متبقي من ١</span>
+              </div>
+              <span class="counter-ripple" id="counter-ripple" aria-hidden="true"></span>
+            </button>
+            <div class="shortcut-hint" aria-hidden="true">
+              <span>اضغط بالماوس أو</span>
+              <kbd>Space</kbd>
+              <span>للعدّ</span>
+            </div>
+          </div>
+
+          <!-- Skip Button -->
+          <button type="button" id="btn-skip" class="nav-action-btn skip-btn" title="تخطي هذا الذكر والانتقال للتالي (S أو سهم يسار)">
+            <div class="nav-action-copy">
+              <span class="nav-action-title">تخطي الذكر</span>
+              <span class="nav-action-hint">S أو سهم يسار</span>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5"></line>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Completion Summary View -->
+      <section id="complete-view" class="complete-view" hidden aria-live="polite">
+        <div class="complete-card">
+          <div class="complete-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h2 id="complete-heading">تقبّل الله منك!</h2>
+          <p id="complete-summary" class="complete-summary"></p>
+
+          <div class="complete-stats">
+            <div class="stat-box">
+              <span class="stat-value" id="stat-done">٠</span>
+              <span class="stat-label">أذكار مكتملة</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="stat-skipped">٠</span>
+              <span class="stat-label">أذكار متخطّاة</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value" id="stat-recitations">٠</span>
+              <span class="stat-label">مجموع التسبيحات</span>
+            </div>
+          </div>
+
+          <div class="complete-actions">
+            <button type="button" id="btn-review-skipped" class="primary-btn" hidden>
+              العودة للأذكار المتخطّاة
+            </button>
+            <button type="button" id="btn-switch-other-period" class="secondary-btn">
+              الانتقال لأذكار المساء
+            </button>
+            <button type="button" id="btn-restart-session" class="ghost-btn">
+              إعادة الأذكار من البداية
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Live Status Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- Slide-over Drawer: All Adhkar List -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="list-drawer" class="list-drawer" aria-label="قائمة الأذكار" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawer-title">قائمة أذكار الصباح</h2>
+        <p class="drawer-subtitle">اختر أي ذكر للانتقال إليه مباشرة</p>
+      </div>
+      <button type="button" id="btn-close-list" class="icon-btn" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-filters" role="tablist" aria-label="تصفية القائمة">
+      <button type="button" class="filter-chip is-active" data-filter="all">الكل</button>
+      <button type="button" class="filter-chip" data-filter="remaining">المتبقي</button>
+      <button type="button" class="filter-chip" data-filter="skipped">المتخطّى</button>
+      <button type="button" class="filter-chip" data-filter="done">المكتمل</button>
+    </div>
+
+    <ul id="adhkar-list" class="adhkar-list"></ul>
+  </aside>
+
+  <!-- Native Dialog: Reset Confirmation -->
+  <dialog id="reset-dialog" class="confirm-dialog" aria-labelledby="reset-dialog-title">
+    <div class="dialog-content">
+      <h3 id="reset-dialog-title">إعادة البدء من الصفر؟</h3>
+      <p id="reset-dialog-desc">سيتم تصفير عداد جميع الأذكار في القسم الحالي والبدء من الذكر الأول.</p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-confirm-reset" class="danger-btn">نعم، إعادة البدء</button>
+        <button type="button" id="btn-cancel-reset" class="secondary-btn">إلغاء</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="adhkar-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
