@@ -1,4 +1,4 @@
-const CACHE_NAME = "adhkar-pwa-v1";
+const CACHE_NAME = "adhkar-pwa-v2";
 const FONT_CACHE_NAME = "adhkar-fonts-v1";
 
 const CORE_ASSETS = [

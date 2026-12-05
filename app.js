@@ -100,12 +100,12 @@
   const metaThemeColor = document.getElementById("meta-theme-color");
   const tabMorning = document.getElementById("tab-morning");
   const tabEvening = document.getElementById("tab-evening");
-  const btnFontDec = document.getElementById("btn-font-dec");
-  const btnFontInc = document.getElementById("btn-font-inc");
-  const btnSound = document.getElementById("btn-sound");
+  const fontDecBtns = document.querySelectorAll('[data-action="font-dec"]');
+  const fontIncBtns = document.querySelectorAll('[data-action="font-inc"]');
+  const soundBtns = document.querySelectorAll('[data-action="sound"]');
   const btnOpenList = document.getElementById("btn-open-list");
   const btnCloseList = document.getElementById("btn-close-list");
-  const btnReset = document.getElementById("btn-reset");
+  const resetBtns = document.querySelectorAll('[data-action="reset"]');
 
   const progressLabel = document.getElementById("progress-label");
   const skippedPill = document.getElementById("skipped-pill");
@@ -442,12 +442,18 @@
   function applyFontScale() {
     const size = FONT_STEPS[prefs.fontStep] || 1.75;
     document.documentElement.style.setProperty("--dhikr-font-size", `${size}rem`);
-    btnFontDec.disabled = prefs.fontStep <= 0;
-    btnFontInc.disabled = prefs.fontStep >= FONT_STEPS.length - 1;
+    fontDecBtns.forEach((btn) => {
+      btn.disabled = prefs.fontStep <= 0;
+    });
+    fontIncBtns.forEach((btn) => {
+      btn.disabled = prefs.fontStep >= FONT_STEPS.length - 1;
+    });
   }
 
   function applySoundPref() {
-    btnSound.setAttribute("aria-pressed", String(prefs.soundEnabled));
+    soundBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(prefs.soundEnabled));
+    });
   }
 
   function openDrawer() {
@@ -687,32 +693,38 @@
   btnSkip.addEventListener("click", handleSkip);
   btnPrev.addEventListener("click", handlePrev);
 
-  btnFontDec.addEventListener("click", () => {
-    if (prefs.fontStep > 0) {
-      prefs.fontStep -= 1;
-      applyFontScale();
-      savePrefs();
-    }
+  fontDecBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (prefs.fontStep > 0) {
+        prefs.fontStep -= 1;
+        applyFontScale();
+        savePrefs();
+      }
+    });
   });
 
-  btnFontInc.addEventListener("click", () => {
-    if (prefs.fontStep < FONT_STEPS.length - 1) {
-      prefs.fontStep += 1;
-      applyFontScale();
-      savePrefs();
-    }
+  fontIncBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (prefs.fontStep < FONT_STEPS.length - 1) {
+        prefs.fontStep += 1;
+        applyFontScale();
+        savePrefs();
+      }
+    });
   });
 
-  btnSound.addEventListener("click", () => {
-    prefs.soundEnabled = !prefs.soundEnabled;
-    applySoundPref();
-    savePrefs();
-    if (prefs.soundEnabled) {
-      playFeedbackSound("tick");
-      showToast("تم تفعيل صوت العد");
-    } else {
-      showToast("تم كتم صوت العد");
-    }
+  soundBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      prefs.soundEnabled = !prefs.soundEnabled;
+      applySoundPref();
+      savePrefs();
+      if (prefs.soundEnabled) {
+        playFeedbackSound("tick");
+        showToast("تم تفعيل صوت العد");
+      } else {
+        showToast("تم كتم صوت العد");
+      }
+    });
   });
 
   btnOpenList.addEventListener("click", openDrawer);
@@ -727,12 +739,15 @@
     });
   });
 
-  btnReset.addEventListener("click", () => {
-    if (typeof resetDialog.showModal === "function") {
-      resetDialog.showModal();
-    } else if (window.confirm("إعادة البدء من الصفر؟")) {
-      resetCurrentPeriod();
-    }
+  resetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeDrawer();
+      if (typeof resetDialog.showModal === "function") {
+        resetDialog.showModal();
+      } else if (window.confirm("إعادة البدء من الصفر؟")) {
+        resetCurrentPeriod();
+      }
+    });
   });
 
   btnConfirmReset.addEventListener("click", () => {
