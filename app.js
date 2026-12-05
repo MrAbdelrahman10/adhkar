@@ -4,7 +4,7 @@
   const STORAGE_KEY = "adhkar_app_state_v1";
   const PREFS_KEY = "adhkar_app_prefs_v1";
   const RING_CIRCUMFERENCE = 2 * Math.PI * 61; // ~383.274
-  const FONT_STEPS = [1.35, 1.55, 1.75, 2.0, 2.25];
+  const FONT_STEPS = [1.1, 1.25, 1.45, 1.65, 1.9];
   const arabicNum = new Intl.NumberFormat("ar-EG");
 
   const fmt = (n) => arabicNum.format(n);
@@ -440,7 +440,7 @@
   }
 
   function applyFontScale() {
-    const size = FONT_STEPS[prefs.fontStep] || 1.75;
+    const size = FONT_STEPS[prefs.fontStep] || 1.45;
     document.documentElement.style.setProperty("--dhikr-font-size", `${size}rem`);
     fontDecBtns.forEach((btn) => {
       btn.disabled = prefs.fontStep <= 0;

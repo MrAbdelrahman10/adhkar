@@ -37,7 +37,7 @@
   /* Layout & Type */
   --font-ui: "IBM Plex Sans Arabic", "SF Arabic", "Segoe UI", Tahoma, sans-serif;
   --font-arabic: "Amiri", "Geeza Pro", "Arabic Typesetting", "Traditional Arabic", Georgia, serif;
-  --dhikr-font-size: 1.75rem;
+  --dhikr-font-size: 1.45rem;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -1213,8 +1213,8 @@ kbd {
   }
 
   .dhikr-text {
-    font-size: calc(var(--dhikr-font-size) * 0.9);
-    line-height: 1.95;
+    font-size: calc(var(--dhikr-font-size) * 0.88);
+    line-height: 1.9;
   }
 
   .card-footer {
